@@ -1,0 +1,16 @@
+.env
+.venv/
+__pycache__/
+*.egg-info/
+data/
+models/
+eval/
+erag-colab/
+colab-erag/
+
+colab-erag/
+src/erag/
+*.egg-info/
+
+erag-colab/
+erag-colab.zip

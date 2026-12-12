@@ -1,0 +1,44 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agentic-enterprise-rag"
+version = "0.1.0"
+description = "Enterprise RAG platform: secure ingestion, hybrid retrieval, caching, model routing, corrective RAG graph, agents, MCP, evaluation, fine-tuning, observability."
+readme = "README.md"
+authors = [
+    { name = "kaviyarasan-R-K", email = "kavi94779@gmail.com" }
+]
+requires-python = ">=3.12"
+dependencies = [
+    "click>=8.1",
+    "numpy>=1.26",
+    "pydantic>=2.5",
+    "requests>=2.31",
+]
+
+[project.optional-dependencies]
+serve = ["fastapi>=0.110", "uvicorn[standard]>=0.29", "psycopg[binary,pool]>=3.1"]
+ui = ["streamlit>=1.35", "requests>=2.31"]
+gemini = ["google-genai>=1.0"]
+mcp = ["mcp>=2,<3"]
+langchain = ["langchain-core>=0.3", "langgraph>=0.2"]
+observability = ["langfuse>=3", "langsmith>=0.2"]
+ragas = ["ragas>=0.2", "datasets"]
+rerank = ["sentence-transformers>=3"]
+redis = ["redis>=5"]
+pdf = ["pypdf>=4"]
+finetune = ["sentence-transformers>=3", "datasets", "trl", "peft", "bitsandbytes", "accelerate"]
+dev = ["pytest>=8", "pyyaml>=6", "mcp>=2,<3"]
+
+[project.scripts]
+agentic_enterprise_rag = "agentic_enterprise_rag.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+pythonpath = ["src", "tests"]

@@ -1,0 +1,53 @@
+# Render Blueprint. Commit this file, then in Render: New > Blueprint > pick your repository.
+# Field names checked against https://render.com/docs/blueprint-spec
+services:
+  - type: web
+    name: erag-api
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon                      # pick the region closest to your Supabase project
+    healthCheckPath: /healthz
+    autoDeployTrigger: commit
+    envVars:
+      - key: ERAG_DATABASE_URL          # Supabase POOLER connection string (see the guide)
+        sync: false
+      - key: ERAG_BOOTSTRAP_ADMIN_KEY
+        sync: false                     # a long random key you generate; becomes the first admin key
+      - key: ERAG_EMBEDDING_PROVIDER
+        value: hashing                  # change to "gemini" after adding GEMINI_API_KEY (and re-embed)
+      - key: ERAG_EMBEDDING_DIM
+        value: "768"
+      - key: ERAG_LLM_ORDER
+        value: fake                     # change to "gemini,fake" after adding GEMINI_API_KEY
+      - key: ERAG_PG_POOL_MAX
+        value: "3"                      # small: the Supabase free tier has few connections
+      - key: ERAG_LOG_JSON
+        value: "true"
+      - key: ERAG_ENV_NAME
+        value: production
+      - key: ERAG_RETENTION_DAYS
+        value: "14"                     # the Supabase free database is 500 MB: keep conversations for two weeks
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: ERAG_EVALOPS_URL           # optional: Project 4 base URL; traces are sent there
+        sync: false
+      - key: ERAG_EVALOPS_API_KEY
+        sync: false
+      - key: ERAG_METRICS_TOKEN
+        generateValue: true
+
+  - type: web
+    name: erag-ui
+    runtime: docker
+    dockerfilePath: ./Dockerfile
+    dockerContext: .
+    plan: free
+    region: malaysia
+    dockerCommand: sh -c "streamlit run ui/streamlit_app.py --server.port $PORT --server.address 0.0.0.0 --server.headless true"
+    healthCheckPath: /_stcore/health
+    autoDeployTrigger: commit
+    envVars:
+      - key: ERAG_API_URL
+        sync: false                     # e.g. https://erag-api.onrender.com

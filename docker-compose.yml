@@ -1,0 +1,51 @@
+# Local production-like stack: Postgres + pgvector (stand-in for Supabase) + API + Streamlit UI.
+#   cp .env.example .env   (edit the secrets)   then   docker compose up --build
+services:
+  db:
+    image: pgvector/pgvector:pg16
+    environment:
+      POSTGRES_USER: erag
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in .env}
+      POSTGRES_DB: erag
+    volumes:
+      - dbdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U erag -d erag"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  api:
+    build: .
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      ERAG_DATABASE_URL: postgresql://erag:${POSTGRES_PASSWORD}@db:5432/erag?sslmode=disable
+      ERAG_BOOTSTRAP_ADMIN_KEY: ${ERAG_BOOTSTRAP_ADMIN_KEY:?set ERAG_BOOTSTRAP_ADMIN_KEY in .env}
+      ERAG_EMBEDDING_PROVIDER: ${ERAG_EMBEDDING_PROVIDER:-hashing}
+      ERAG_EMBEDDING_DIM: ${ERAG_EMBEDDING_DIM:-768}
+      ERAG_LLM_ORDER: ${ERAG_LLM_ORDER:-fake}
+      ERAG_LOG_JSON: "true"
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+    ports:
+      - "8000:8000"
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8000/healthz',timeout=4)"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+  ui:
+    build: .
+    depends_on:
+      api:
+        condition: service_healthy
+    environment:
+      ERAG_API_URL: http://api:8000
+    command: ["sh", "-c", "streamlit run ui/streamlit_app.py --server.port 8501 --server.address 0.0.0.0 --server.headless true"]
+    ports:
+      - "8501:8501"
+
+volumes:
+  dbdata:

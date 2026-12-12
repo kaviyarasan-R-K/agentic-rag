@@ -1,0 +1,471 @@
+[
+  {
+    "id": "q01",
+    "question": "What Python version does Quillstream require?",
+    "answerable": true,
+    "expected_docs": [
+      "installation.md"
+    ],
+    "keywords": [
+      "3",
+      "10"
+    ]
+  },
+  {
+    "id": "q02",
+    "question": "How do I install the Kafka connector?",
+    "answerable": true,
+    "expected_docs": [
+      "installation.md"
+    ],
+    "keywords": [
+      "kafka"
+    ]
+  },
+  {
+    "id": "q03",
+    "question": "How can I check that my installation works?",
+    "answerable": true,
+    "expected_docs": [
+      "installation.md",
+      "cli.md"
+    ],
+    "keywords": [
+      "doctor"
+    ]
+  },
+  {
+    "id": "q04",
+    "question": "How do I upgrade Quillstream?",
+    "answerable": true,
+    "expected_docs": [
+      "installation.md"
+    ],
+    "keywords": [
+      "pip",
+      "upgrade"
+    ]
+  },
+  {
+    "id": "q05",
+    "question": "What are the three building blocks of a pipeline?",
+    "answerable": true,
+    "expected_docs": [
+      "quickstart.md"
+    ],
+    "keywords": [
+      "source",
+      "transform",
+      "sink"
+    ]
+  },
+  {
+    "id": "q06",
+    "question": "How do I run my pipeline file?",
+    "answerable": true,
+    "expected_docs": [
+      "quickstart.md",
+      "cli.md"
+    ],
+    "keywords": [
+      "quill",
+      "run"
+    ]
+  },
+  {
+    "id": "q07",
+    "question": "How can I test a transform without writing to the sink?",
+    "answerable": true,
+    "expected_docs": [
+      "quickstart.md"
+    ],
+    "keywords": [
+      "dry",
+      "run"
+    ]
+  },
+  {
+    "id": "q08",
+    "question": "Does a dry run advance checkpoints?",
+    "answerable": true,
+    "expected_docs": [
+      "quickstart.md"
+    ],
+    "keywords": [
+      "checkpoints"
+    ]
+  },
+  {
+    "id": "q09",
+    "question": "What is the order of precedence for settings?",
+    "answerable": true,
+    "expected_docs": [
+      "configuration.md"
+    ],
+    "keywords": [
+      "command",
+      "environment",
+      "defaults"
+    ]
+  },
+  {
+    "id": "q10",
+    "question": "How do I override a setting with an environment variable?",
+    "answerable": true,
+    "expected_docs": [
+      "configuration.md"
+    ],
+    "keywords": [
+      "quill",
+      "batch",
+      "size"
+    ]
+  },
+  {
+    "id": "q11",
+    "question": "What is the default batch size?",
+    "answerable": true,
+    "expected_docs": [
+      "configuration.md"
+    ],
+    "keywords": [
+      "500"
+    ]
+  },
+  {
+    "id": "q12",
+    "question": "What is the default worker count?",
+    "answerable": true,
+    "expected_docs": [
+      "configuration.md"
+    ],
+    "keywords": [
+      "4"
+    ]
+  },
+  {
+    "id": "q13",
+    "question": "Where are checkpoints stored by default?",
+    "answerable": true,
+    "expected_docs": [
+      "configuration.md"
+    ],
+    "keywords": [
+      "checkpoints"
+    ]
+  },
+  {
+    "id": "q14",
+    "question": "How many times does Quillstream retry a failed write?",
+    "answerable": true,
+    "expected_docs": [
+      "retries.md"
+    ],
+    "keywords": [
+      "5"
+    ]
+  },
+  {
+    "id": "q15",
+    "question": "What are the default backoff delays?",
+    "answerable": true,
+    "expected_docs": [
+      "retries.md"
+    ],
+    "keywords": [
+      "8",
+      "seconds"
+    ]
+  },
+  {
+    "id": "q16",
+    "question": "Why does Quillstream add jitter to retries?",
+    "answerable": true,
+    "expected_docs": [
+      "retries.md"
+    ],
+    "keywords": [
+      "workers",
+      "jitter"
+    ]
+  },
+  {
+    "id": "q17",
+    "question": "Which errors are never retried?",
+    "answerable": true,
+    "expected_docs": [
+      "retries.md"
+    ],
+    "keywords": [
+      "validation",
+      "schema"
+    ]
+  },
+  {
+    "id": "q18",
+    "question": "Where do failed batches go after retries are exhausted?",
+    "answerable": true,
+    "expected_docs": [
+      "retries.md"
+    ],
+    "keywords": [
+      "dead",
+      "letter"
+    ]
+  },
+  {
+    "id": "q19",
+    "question": "What does SinkTimeout mean?",
+    "answerable": true,
+    "expected_docs": [
+      "errors.md"
+    ],
+    "keywords": [
+      "destination",
+      "30"
+    ]
+  },
+  {
+    "id": "q20",
+    "question": "What should I do if memory use keeps growing?",
+    "answerable": true,
+    "expected_docs": [
+      "errors.md"
+    ],
+    "keywords": [
+      "batch"
+    ]
+  },
+  {
+    "id": "q21",
+    "question": "The pipeline seems stuck, what should I check?",
+    "answerable": true,
+    "expected_docs": [
+      "errors.md"
+    ],
+    "keywords": [
+      "checkpoint"
+    ]
+  },
+  {
+    "id": "q22",
+    "question": "How do I store my API token safely?",
+    "answerable": true,
+    "expected_docs": [
+      "auth.md"
+    ],
+    "keywords": [
+      "environment",
+      "token"
+    ]
+  },
+  {
+    "id": "q23",
+    "question": "How long do tokens last before they expire?",
+    "answerable": true,
+    "expected_docs": [
+      "auth.md"
+    ],
+    "keywords": [
+      "90"
+    ]
+  },
+  {
+    "id": "q24",
+    "question": "What is the difference between a 401 and a 403 error?",
+    "answerable": true,
+    "expected_docs": [
+      "auth.md"
+    ],
+    "keywords": [
+      "scope"
+    ]
+  },
+  {
+    "id": "q25",
+    "question": "What does the admin scope allow?",
+    "answerable": true,
+    "expected_docs": [
+      "auth.md"
+    ],
+    "keywords": [
+      "tokens",
+      "members"
+    ]
+  },
+  {
+    "id": "q26",
+    "question": "How do I run Quillstream on Kubernetes so progress survives restarts?",
+    "answerable": true,
+    "expected_docs": [
+      "deployment.md"
+    ],
+    "keywords": [
+      "persistent"
+    ]
+  },
+  {
+    "id": "q27",
+    "question": "Which port serves the health check endpoint?",
+    "answerable": true,
+    "expected_docs": [
+      "deployment.md"
+    ],
+    "keywords": [
+      "8081"
+    ]
+  },
+  {
+    "id": "q28",
+    "question": "What happens when the pipeline receives SIGTERM?",
+    "answerable": true,
+    "expected_docs": [
+      "deployment.md"
+    ],
+    "keywords": [
+      "checkpoint",
+      "batches"
+    ]
+  },
+  {
+    "id": "q29",
+    "question": "On which port are Prometheus metrics exposed?",
+    "answerable": true,
+    "expected_docs": [
+      "observability.md"
+    ],
+    "keywords": [
+      "9102"
+    ]
+  },
+  {
+    "id": "q30",
+    "question": "Which metric tells me a pipeline is falling behind?",
+    "answerable": true,
+    "expected_docs": [
+      "observability.md"
+    ],
+    "keywords": [
+      "lag",
+      "seconds"
+    ]
+  },
+  {
+    "id": "q31",
+    "question": "How do I get JSON formatted logs?",
+    "answerable": true,
+    "expected_docs": [
+      "observability.md"
+    ],
+    "keywords": [
+      "json"
+    ]
+  },
+  {
+    "id": "q32",
+    "question": "How do I send traces to an OpenTelemetry collector?",
+    "answerable": true,
+    "expected_docs": [
+      "observability.md"
+    ],
+    "keywords": [
+      "otlp",
+      "endpoint"
+    ]
+  },
+  {
+    "id": "q33",
+    "question": "How do I replay records from the dead-letter file?",
+    "answerable": true,
+    "expected_docs": [
+      "cli.md",
+      "retries.md"
+    ],
+    "keywords": [
+      "replay",
+      "dlq"
+    ]
+  },
+  {
+    "id": "q34",
+    "question": "What is the maximum size of a single record?",
+    "answerable": true,
+    "expected_docs": [
+      "limits.md"
+    ],
+    "keywords": [
+      "1",
+      "mib"
+    ]
+  },
+  {
+    "id": "q35",
+    "question": "Does Quillstream guarantee exactly-once delivery?",
+    "answerable": true,
+    "expected_docs": [
+      "limits.md"
+    ],
+    "keywords": [
+      "least",
+      "once"
+    ]
+  },
+  {
+    "id": "q36",
+    "question": "Does Quillstream preserve ordering?",
+    "answerable": true,
+    "expected_docs": [
+      "limits.md"
+    ],
+    "keywords": [
+      "key"
+    ]
+  },
+  {
+    "id": "q37",
+    "question": "Is Windows supported?",
+    "answerable": true,
+    "expected_docs": [
+      "limits.md",
+      "installation.md"
+    ],
+    "keywords": [
+      "experimental"
+    ]
+  },
+  {
+    "id": "u01",
+    "question": "What is the capital of France?",
+    "answerable": false,
+    "expected_docs": [],
+    "keywords": []
+  },
+  {
+    "id": "u02",
+    "question": "How do I bake sourdough bread?",
+    "answerable": false,
+    "expected_docs": [],
+    "keywords": []
+  },
+  {
+    "id": "u03",
+    "question": "Who won the football world cup in 2018?",
+    "answerable": false,
+    "expected_docs": [],
+    "keywords": []
+  },
+  {
+    "id": "u04",
+    "question": "Does Quillstream include a built-in neural network trainer?",
+    "answerable": false,
+    "expected_docs": [],
+    "keywords": []
+  },
+  {
+    "id": "u05",
+    "question": "What is the price of the enterprise subscription plan?",
+    "answerable": false,
+    "expected_docs": [],
+    "keywords": []
+  }
+]
