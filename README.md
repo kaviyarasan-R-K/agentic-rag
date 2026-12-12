@@ -6,6 +6,9 @@
 
 The project is designed to run locally with SQLite and offline models, or in production with PostgreSQL/pgvector, Gemini, Docker, and Supabase or Render.
 
+<img width="2720" height="1530" alt="image" src="https://github.com/user-attachments/assets/8b3a08d3-d36d-4c73-85d0-9a80ddf56d92" />
+
+
 ## Table of contents
 
 - [What you can do](#what-you-can-do)
